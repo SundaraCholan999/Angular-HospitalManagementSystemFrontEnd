@@ -1,0 +1,71 @@
+<div class = "container mt-5 mb-5">
+  <div class ="row justify-content-center">
+    <div class = "col-md-8">
+      <div class = "card shadow-sm border-success">
+        <div class = "card-header bg-success text-white">
+          <h4 class="mb-0">{{tittle}}</h4>
+        </div>
+        <div class ="card-body">
+          <form [formGroup] = "createForm" (ngSubmit)="submit()">
+
+            <div class = "mb-3">
+              <label class="form-label fw-bold">User Name</label>
+              <input 
+                type = "text"
+                class = "form-control"
+                formControlName = "userName"
+                placeholder="Enter User Name"
+              />
+
+              <div class = "text-danger mt-1" *ngIf ="createForm.get('userName')?.touched && createForm.get('userName')?.invalid">
+                Username must be 3–50 characters and contain letters/numbers/._ only.
+            </div>
+            </div>
+            <div class ="mb-3">
+              <label class = "form-label fw-bold">Password</label>
+              <input
+                type = "password"
+                class="form-control"
+                formControlName = "password"
+                placeholder="Enter Password"
+                />
+                <div class = "text-danger" *ngIf = "createForm.get('password')?.touched && createForm.get('password')?.invalid">
+                  Password must be at least 6 characters long , Must Contain Single Uppercase , Single Lowercase , Single Number , and Single Special Character.
+                </div>
+            </div>
+
+            <div class = "mb-3">
+              <label class = "form-label fw-bold">Role</label>
+              <select 
+                class = "form-control" 
+                formControlName = "role"
+                >
+                
+              <option value="" disabled>Select Role</option>
+              <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+            </select>
+            <div class = "text-danger mt-1" *ngIf ="createForm.get('role')?.touched && createForm.get('role')?.invalid">
+                Please select a role.
+            </div>
+            </div>
+
+            <div class = "row mt-4">
+              <div class = "col-md-6">
+                <button type = "submit" class = "btn btn-success w-50" [disabled]="createForm.invalid">
+                  Create User
+                </button>
+              </div>
+
+              <div class="col-md-6">
+                <button type="button" class="btn btn-outline-primary w-100" (click)="goBack()">
+                  <i class="bi bi-arrow-left-circle"></i> Back
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,137 @@
+<div class="container mt-5 mb-5">
+  <!-- HEADER -->
+  <div class="row mb-4 align-items-center">
+    <div class="col-md-6 text-primary fw-bold">
+      <h2>{{ title }}</h2>
+    </div>
+
+    <div class="col-md-6 text-end">
+      <a *ngIf="canCreate" routerLink="/appointments/create" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Create Appointment
+      </a>
+
+      <div class="text-muted mt-2">Total Appointments: {{ totalCount || 0 }}</div>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="row mb-4 g-2">
+    <div class="col-md-3">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search appointment..."
+        [(ngModel)]="search"
+      />
+    </div>
+
+    <div class="col-md-2">
+      <select class="form-control" [(ngModel)]="departmentId">
+        <option value="">-- All Departments --</option>
+
+        <option *ngFor="let dept of departmentOptions" [value]="dept.value">
+          {{ dept.label }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <select class="form-control" [(ngModel)]="status">
+        <option value="">-- All Status --</option>
+        <option [value]="appointmentStatusEnum.Scheduled">Scheduled</option>
+        <option [value]="appointmentStatusEnum.Completed">Completed</option>
+        <option [value]="appointmentStatusEnum.Canceled">Canceled</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <input type="date" class="form-control" [(ngModel)]="fromDate" />
+    </div>
+
+    <div class="col-md-2">
+      <input type="date" class="form-control" [(ngModel)]="toDate" />
+    </div>
+
+    <div class="col-md-1 d-grid">
+      <button class="btn btn-primary" (click)="applyFilters()">Apply</button>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div
+    class="table-responsive shadow-sm"
+    infiniteScroll
+    [infiniteScrollDistance]="2"
+    [infiniteScrollThrottle]="300"
+    (scrolled)="onScroll()"
+  >
+    <table class="table table-bordered table-striped align-middle">
+      <thead class="table-primary text-center">
+        <tr>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Department</th>
+          <th>Date</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let a of appointments" class="text-center">
+          <td>{{ a.patientName }}</td>
+          <td>{{ a.doctorName }}</td>
+          <td>{{ departmentEnum[a.departmentId] }}</td>
+          <td>{{ a.appointmentDate | date : 'short' }}</td>
+          <td>{{ a.reason }}</td>
+
+          <td>
+            <span
+              class="badge p-1"
+              [ngClass]="{
+                'bg-success': a.status === appointmentStatusEnum.Completed,
+                'bg-warning text-dark': a.status === appointmentStatusEnum.Scheduled,
+                'bg-danger': a.status === appointmentStatusEnum.Canceled,
+                'bg-secondary': a.status === appointmentStatusEnum.Pending
+              }"
+            >
+              {{ appointmentStatusEnum[a.status] }}
+            </span>
+          </td>
+
+          <td *ngIf="canEdit || canDelete || canView">
+            <div class="btn-group">
+              <a
+                *ngIf="canEdit"
+                class="btn btn-outline-primary btn-sm"
+                [routerLink]="['/appointments/edit', a.appointmentId]"
+              >
+                Edit
+              </a>
+
+              <button
+                *ngIf="canDelete"
+                class="btn btn-outline-danger btn-sm"
+                (click)="deleteAppointment(a)"
+              >
+                Delete
+              </button>
+
+              <a
+                class="btn btn-outline-secondary btn-sm"
+                [routerLink]="['/appointments/view', a.appointmentId]"
+              >
+                View
+              </a>
+            </div>
+          </td>
+        </tr>
+
+        <tr *ngIf="appointments.length === 0">
+          <td colspan="7" class="text-center text-muted py-4">No appointments found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

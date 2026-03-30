@@ -1,0 +1,96 @@
+<div class="login-container">
+  <div class="login-card">
+    <!-- HEADER -->
+    <div class="login-header">
+      <h1 class="app-title">Hospital Management System</h1>
+      <p class="app-subtitle">Sign in to your account</p>
+    </div>
+
+    <!-- ERROR MESSAGE -->
+    <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+      {{ errorMessage }}
+      <button
+        type="button"
+        class="btn-close"
+        (click)="errorMessage = null"
+        aria-label="Close"
+      ></button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- USERNAME FIELD -->
+      <div class="form-group mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input
+          id="username"
+          type="text"
+          class="form-control"
+          [class.is-invalid]="username && username.invalid && username.touched"
+          formControlName="username"
+          placeholder="Enter your username"
+        />
+        <!-- VALIDATION MESSAGES -->
+        <div
+          *ngIf="username && username.invalid && username.touched"
+          class="invalid-feedback d-block"
+        >
+          <small *ngIf="username.hasError('required')"> Username is required </small>
+          <small *ngIf="username.hasError('minlength')">
+            Username must be at least 3 characters
+          </small>
+          <small *ngIf="username.hasError('maxlength')">
+            Username cannot exceed 50 characters
+          </small>
+          <small *ngIf="username.hasError('pattern')">
+            Username can only contain letters, numbers, dots, and underscores
+          </small>
+        </div>
+      </div>
+
+      <!-- PASSWORD FIELD -->
+      <div class="form-group mb-4">
+        <label for="password" class="form-label">Password</label>
+        <input
+          id="password"
+          type="password"
+          class="form-control"
+          [class.is-invalid]="password && password.invalid && password.touched"
+          formControlName="password"
+          placeholder="Enter your password"
+        />
+        <!-- VALIDATION MESSAGES -->
+        <div
+          *ngIf="password && password.invalid && password.touched"
+          class="invalid-feedback d-block"
+        >
+          <small *ngIf="password.hasError('required')"> Password is required </small>
+        </div>
+      </div>
+
+      <!-- SUBMIT BUTTON -->
+      <button
+        type="submit"
+        class="btn btn-primary w-100 mb-3"
+        [disabled]="loginForm.invalid || isSubmitting"
+      >
+        <span *ngIf="!isSubmitting">Sign In</span>
+        <span *ngIf="isSubmitting">
+          <span
+            class="spinner-border spinner-border-sm me-2"
+            role="status"
+            aria-hidden="true"
+          ></span>
+          Signing in...
+        </span>
+      </button>
+    </form>
+
+    <!-- FOOTER LINKS -->
+    <div class="login-footer">
+      <a routerLink="/auth/forgot-password" class="footer-link">Forgot your password?</a>
+      <span class="separator">•</span>
+      <a routerLink="/auth/register" class="footer-link">Create account</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+<div class="container mt-5 mb-5">
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-md-6 text-primary fw-bold">
+      <h1>{{ title }}</h1>
+    </div>
+    <div class="col-md-6 text-center text-lg-center">
+      <a *ngIf="canCreate" class="btn btn-primary p-2 form-control" routerLink="/doctors/create">
+        <i class="bi bi-plus-circle mr-2"></i> Create New Doctor
+      </a>
+    </div>
+  </div>
+  <div class="table-responsive shadow-sm">
+    <!-- Filters -->
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <input
+          type="text"
+          class="form-control m-1"
+          placeholder="Search by doctor name"
+          [(ngModel)]="searchText"
+        />
+      </div>
+
+      <div class="col-md-3">
+        <select [(ngModel)]="selectedSpecialty" class="form-control m-1">
+          <option value="">--Select Specialty--</option>
+          <option
+            *ngFor="let specialty of ['Cardiology', 'Neurology', 'Orthopedics', 'General']"
+            [value]="specialty"
+          >
+            {{ specialty }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-2">
+        <button (click)="applyFilters()" type="button" class="btn btn-primary w-100">Apply</button>
+      </div>
+
+      <div class="col-md-3 text-primary text-sm-end">
+        <p class="mb-0">Number of Doctors : {{ totalDoctorsCount }}</p>
+        <p class="mt-0">Number of Pending Doctors : {{ totalPendingDoctorsCount }}</p>
+      </div>
+    </div>
+
+    <!-- Infinite Scroll Table -->
+    <div
+      infiniteScroll
+      [infiniteScrollDistance]="2"
+      [infiniteScrollThrottle]="50"
+      (scrolled)="onScroll()"
+      style="max-height: 500px; overflow-y: auto"
+    >
+      <table class="table table-bordered table-striped align-middle">
+        <thead class="table-primary">
+          <tr class="text-center">
+            <th>Doctor Name</th>
+            <th>Specialty</th>
+            <th>Contact</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let doctor of doctorsList" class="text-center">
+            <td>Dr. {{ doctor.firstName }} {{ doctor.lastName }}</td>
+
+            <td>{{ doctor.specialty }}</td>
+
+            <td>
+              <div>{{ doctor.phoneNumber }}</div>
+              <small class="text-muted">{{ doctor.email }}</small>
+            </td>
+
+            <td>
+              <div class="btn-group p-1" *ngIf="canView">
+                <a
+                  *ngIf="canEdit"
+                  class="btn btn-outline-primary"
+                  routerLink="/doctors/edit/{{ doctor.doctorId }}"
+                >
+                  <i class="bi bi-pencil-square"></i> Edit
+                </a>
+
+                <a *ngIf="canDelete" class="btn btn-outline-danger" (click)="deleteDoctor(doctor)">
+                  <i class="bi bi-trash3"></i> Delete
+                </a>
+
+                <a
+                  class="btn btn-outline-secondary"
+                  routerLink="/doctors/view/{{ doctor.doctorId }}"
+                >
+                  <i class="bi bi-eye"></i> View
+                </a>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Empty state -->
+          <tr *ngIf="doctorsList.length === 0">
+            <td colspan="4" class="text-center text-muted">No doctors found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div
+  class="modal fade show d-block"
+  *ngIf="payload"
+  tabindex="-1"
+  style="background: rgba(0, 0, 0, 0.5)"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">{{ payload.title }}</h5>
+        <button class="btn-close" (click)="cancel()"></button>
+      </div>
+
+      <div class="modal-body">
+        <p>{{ payload.message }}</p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="cancel()">
+          {{ payload.cancelText || 'Cancel' }}
+        </button>
+        <button class="btn btn-danger" (click)="confirm()">
+          {{ payload.confirmText || 'Delete' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

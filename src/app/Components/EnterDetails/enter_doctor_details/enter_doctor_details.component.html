@@ -1,0 +1,102 @@
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white">
+          <h4 class="mb-0">{{ title }}</h4>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="doctorForm" (ngSubmit)="submit()">
+            <!-- FIRST NAME -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">First Name</label>
+              <input type="text" class="form-control" formControlName="firstName" />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="doctorForm.get('firstName')?.touched && doctorForm.get('firstName')?.invalid"
+              >
+                First name must be 2–50 characters and contain letters only.
+              </div>
+            </div>
+
+            <!-- LAST NAME -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Last Name</label>
+              <input type="text" class="form-control" formControlName="lastName" />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="doctorForm.get('lastName')?.touched && doctorForm.get('lastName')?.invalid"
+              >
+                Last name must be 2–50 characters and contain letters only.
+              </div>
+            </div>
+
+            <!-- SPECIALTY -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Specialty</label>
+              <select class="form-control" formControlName="specialty">
+                <option value="">--- Select Specialty ---</option>
+                <option *ngFor="let sp of specialtyOptions" [value]="sp">
+                  {{ sp }}
+                </option>
+              </select>
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="doctorForm.get('specialty')?.touched && doctorForm.get('specialty')?.invalid"
+              >
+                Please select a specialty.
+              </div>
+            </div>
+
+            <!-- PHONE -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Contact Number</label>
+              <input class="form-control" formControlName="phoneNumber" />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  doctorForm.get('phoneNumber')?.touched && doctorForm.get('phoneNumber')?.invalid
+                "
+              >
+                Enter a valid phone number (8–15 digits).
+              </div>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Email</label>
+              <input type="email" class="form-control" formControlName="email" />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="doctorForm.get('email')?.touched && doctorForm.get('email')?.invalid"
+              >
+                Invalid email address.
+              </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="row mt-4">
+              <div class="col-md-6">
+                <button type="submit" class="btn btn-success w-100" [disabled]="doctorForm.invalid">
+                  <i class="bi bi-check-circle"></i> Submit
+                </button>
+              </div>
+
+              <div class="col-md-6">
+                <button type="button" class="btn btn-outline-primary w-100" (click)="goBack()">
+                  <i class="bi bi-arrow-left-circle"></i> Back
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

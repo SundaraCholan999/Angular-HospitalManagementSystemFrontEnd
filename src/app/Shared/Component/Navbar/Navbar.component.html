@@ -1,0 +1,81 @@
+<header>
+  <nav
+    class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-primary border-bottom box-shadow mb-3"
+  >
+    <div class="container-fluid">
+      <a class="navbar-brand" routerLink="/home">
+        <i class="bi bi-hospital"></i>
+        <b>NxtHospital</b>
+      </a>
+
+      <button
+        class="navbar-toggler cursor-pointer"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target=".navbar-collapse"
+        aria-controls="navbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+        <!-- Left Menu -->
+        <ul class="navbar-nav flex-grow-1">
+          <li class="nav-item">
+            <a routerLink="/home" class="nav-link text-light">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a routerLink="/home/aboutUs" class="nav-link text-light">About Us</a>
+          </li>
+
+          <li class="nav-item" *ngIf="canAccess('user')">
+            <a routerLink="/users" class="nav-link text-light">Users</a>
+          </li>
+
+          <li class="nav-item" *ngIf="canAccess('patient')">
+            <a routerLink="/patients" class="nav-link text-light">Patients</a>
+          </li>
+
+          <li class="nav-item" *ngIf="canAccess('doctor')">
+            <a routerLink="/doctors" class="nav-link text-light">Doctors</a>
+          </li>
+
+          <li class="nav-item" *ngIf="canAccess('appointment')">
+            <a routerLink="/appointments" class="nav-link text-light">Appointments</a>
+          </li>
+
+          <li class="nav-item" *ngIf="canAccess('bill')">
+            <a routerLink="/bills" class="nav-link text-light">Bills</a>
+          </li>
+        </ul>
+
+        <!-- Right Menu -->
+        <ul class="navbar-nav">
+          <ng-container *ngIf="!isAuthenticated(); else loggedIn">
+            <li class="nav-item">
+              <a routerLink="/auth/login" class="nav-link text-light">Login</a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/auth/register" class="nav-link text-light">Register</a>
+            </li>
+          </ng-container>
+
+          <ng-template #loggedIn>
+            <li class="nav-item">
+              <button
+                type="button"
+                class="btn btn-link btn-outline-danger nav-link text-light"
+                (click)="logout()"
+              >
+                Logout
+              </button>
+            </li>
+          </ng-template>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

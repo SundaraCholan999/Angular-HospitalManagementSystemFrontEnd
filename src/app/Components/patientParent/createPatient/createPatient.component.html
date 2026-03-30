@@ -1,0 +1,170 @@
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white">
+          <h4 class="mb-0">{{ title }}</h4>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="patientForm" (ngSubmit)="submit()">
+            <!-- USER DROPDOWN -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Select User</label>
+              <select class="form-select" formControlName="userId">
+                <option value="">--- Select Patient User ---</option>
+                <option *ngFor="let user of pendingUsers" [value]="user.userId">
+                  {{ user.username }}
+                </option>
+              </select>
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="patientForm.get('userId')?.touched && patientForm.get('userId')?.invalid"
+              >
+                Please select a user
+              </div>
+
+              <div class="text-end mt-2" style="font-size: 10px">
+                No values in dropdown?
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary btn-sm ms-2"
+                  style="font-size: 10px"
+                  (click)="createUser()"
+                >
+                  Create User
+                </button>
+              </div>
+            </div>
+
+            <!-- PATIENT NAME -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Full Name</label>
+              <input type="text" class="form-control" formControlName="patientName" />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  patientForm.get('patientName')?.touched && patientForm.get('patientName')?.invalid
+                "
+              >
+                Name must be 2–100 characters.
+              </div>
+            </div>
+
+            <!-- DATE OF BIRTH -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Date of Birth</label>
+              <input
+                type="date"
+                class="form-control"
+                formControlName="dateOfBirth"
+                [attr.max]="today"
+              />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  patientForm.get('dateOfBirth')?.touched && patientForm.get('dateOfBirth')?.invalid
+                "
+              >
+                Please select valid date of birth
+              </div>
+            </div>
+
+            <!-- ADDRESS -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Address</label>
+              <textarea rows="2" class="form-control" formControlName="address"></textarea>
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="patientForm.get('address')?.touched && patientForm.get('address')?.invalid"
+              >
+                Address must be 5–200 characters.
+              </div>
+            </div>
+
+            <!-- GENDER -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Gender</label>
+              <select class="form-control" formControlName="gender">
+                <option value="">--- Select Gender ---</option>
+                <option *ngFor="let g of genderOptions" [value]="g">{{ g }}</option>
+              </select>
+              <div
+                class="text-danger mt-1"
+                *ngIf="patientForm.get('gender')?.touched && patientForm.get('gender')?.invalid"
+              >
+                Please select gender.
+              </div>
+            </div>
+
+            <!-- PHONE -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Contact Number</label>
+              <input class="form-control" formControlName="phoneNumber" />
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  patientForm.get('phoneNumber')?.touched && patientForm.get('phoneNumber')?.invalid
+                "
+              >
+                Enter a valid phone number.
+              </div>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Email</label>
+              <input type="email" class="form-control" formControlName="email" />
+              <div
+                class="text-danger mt-1"
+                *ngIf="patientForm.get('email')?.touched && patientForm.get('email')?.invalid"
+              >
+                Invalid email address.
+              </div>
+            </div>
+
+            <!-- INSURANCE -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Health Insurance</label>
+              <select class="form-control" formControlName="isInsured">
+                <option value="">--- Select Insurance Status ---</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  patientForm.get('isInsured')?.touched && patientForm.get('isInsured')?.invalid
+                "
+              >
+                Please select insurance status.
+              </div>
+            </div>
+
+            <div class="row mt-4">
+              <div class="col-md-6">
+                <button
+                  type="submit"
+                  class="btn btn-success w-100"
+                  [disabled]="patientForm.invalid"
+                >
+                  <i class="bi bi-plus-circle"></i> Create
+                </button>
+              </div>
+
+              <div class="col-md-6">
+                <button type="button" class="btn btn-outline-primary w-100" (click)="goBack()">
+                  <i class="bi bi-arrow-left-circle"></i> Back
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,125 @@
+<div class="container mt-5 mb-5">
+  <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+    <strong>Error:</strong> {{ error }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+  <div *ngIf="appointment" class="row">
+    <div class="col-12 mb-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <h2 class="text-primary fw-bold">Appointment Details</h2>
+        <a routerLink="/appointments" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+      </div>
+      <hr />
+    </div>
+
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-primary text-white">
+          <h5 class="card-title mb-0">
+            <i class="bi bi-calendar-event"></i> Appointment Information
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <p class="text-muted mb-1">
+                <strong>Appointment ID:</strong>
+              </p>
+              <p class="fs-6">{{ appointment.appointmentId }}</p>
+            </div>
+            <div class="col-md-6">
+              <p class="text-muted mb-1">
+                <strong>Date & Time:</strong>
+              </p>
+              <p class="fs-6">{{ appointment.appointmentDate | date : 'medium' }}</p>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <p class="text-muted mb-1">
+                <strong>Status:</strong>
+              </p>
+              <p>
+                <span
+                  class="badge p-2"
+                  [ngClass]="{
+                    'bg-success': appointment.status === appointmentStatusEnum.Completed,
+                    'bg-warning text-dark': appointment.status === appointmentStatusEnum.Scheduled,
+                    'bg-danger': appointment.status === appointmentStatusEnum.Canceled,
+                    'bg-secondary': appointment.status === appointmentStatusEnum.Pending
+                  }"
+                >
+                  {{ appointmentStatusEnum[appointment.status] }}
+                </span>
+              </p>
+            </div>
+            <div class="col-md-6">
+              <p class="text-muted mb-1">
+                <strong>Department:</strong>
+              </p>
+              <p class="fs-6">{{ departmentEnum[appointment.departmentId] }}</p>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <p class="text-muted mb-1">
+              <strong>Reason for Visit:</strong>
+            </p>
+            <p class="fs-6">{{ appointment.reason }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-info text-white">
+          <h6 class="card-title mb-0"><i class="bi bi-person"></i> Patient Information</h6>
+        </div>
+        <div class="card-body">
+          <p class="fs-6 fw-bold text-dark">{{ appointment.patientName }}</p>
+          <p class="text-muted mb-2">
+            <small>ID: {{ appointment.patientId }}</small>
+          </p>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-success text-white">
+          <h6 class="card-title mb-0"><i class="bi bi-person-badge"></i> Doctor Information</h6>
+        </div>
+        <div class="card-body">
+          <p class="fs-6 fw-bold text-dark">{{ appointment.doctorName }}</p>
+          <p class="text-muted mb-2">
+            <small>ID: {{ appointment.doctorId }}</small>
+          </p>
+          <p class="text-muted">
+            <small>{{ departmentEnum[appointment.departmentId] }}</small>
+          </p>
+        </div>
+      </div>
+
+      <div class="d-grid gap-2">
+        <a
+          *ngIf="canEdit"
+          [routerLink]="['/appointments/edit', appointment.appointmentId]"
+          class="btn btn-primary"
+        >
+          <i class="bi bi-pencil"></i> Edit Appointment
+        </a>
+        <a routerLink="/appointments" class="btn btn-outline-secondary">
+          <i class="bi bi-list"></i> View All Appointments
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!appointment && !error" class="alert alert-warning text-center" role="alert">
+    <strong>No appointment found.</strong>
+    <a routerLink="/appointments" class="alert-link"> Go back to list</a>
+  </div>
+</div>

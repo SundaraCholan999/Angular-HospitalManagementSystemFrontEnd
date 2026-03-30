@@ -1,0 +1,122 @@
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm border-primary">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-1">{{ title }}</h4>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="doctorForm" (ngSubmit)="submit()">
+            <!-- First Name -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">First Name</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="firstName"
+                placeholder="Enter First Name"
+              />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="doctorForm.get('firstName')?.touched && doctorForm.get('firstName')?.invalid"
+              >
+                First name must be at least 3 characters and contain only letters.
+              </div>
+            </div>
+
+            <!-- Last Name -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Last Name</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="lastName"
+                placeholder="Enter Last Name"
+              />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="doctorForm.get('lastName')?.touched && doctorForm.get('lastName')?.invalid"
+              >
+                Last name must be at least 3 characters and contain only letters.
+              </div>
+            </div>
+
+            <!-- Specialty -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Specialty</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="specialty"
+                placeholder="Enter Specialty"
+              />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="doctorForm.get('specialty')?.touched && doctorForm.get('specialty')?.invalid"
+              >
+                Specialty must be at least 3 characters long.
+              </div>
+            </div>
+
+            <!-- Contact Number -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Contact Number</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="phoneNumber"
+                placeholder="Enter Contact Number"
+              />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  doctorForm.get('phoneNumber')?.touched && doctorForm.get('phoneNumber')?.invalid
+                "
+              >
+                Please enter a valid 10-digit mobile number.
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Email</label>
+              <input
+                type="email"
+                class="form-control"
+                formControlName="email"
+                placeholder="Enter Email"
+              />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="doctorForm.get('email')?.touched && doctorForm.get('email')?.invalid"
+              >
+                Please enter a valid email address.
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="row mt-4">
+              <div class="col-md-6">
+                <button type="submit" class="btn btn-primary w-50" [disabled]="doctorForm.invalid">
+                  Update Doctor
+                </button>
+              </div>
+
+              <div class="col-md-6">
+                <button type="button" class="btn btn-outline-secondary w-100" (click)="goBack()">
+                  <i class="bi bi-arrow-left-circle"></i> Back
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

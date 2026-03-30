@@ -1,0 +1,159 @@
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white">
+          <h4 class="mb-1">{{ title }}</h4>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="patientForm" (ngSubmit)="submit()">
+            <!-- Full Name -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Full Name</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="patientName"
+                placeholder="Enter Full Name"
+              />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  patientForm.get('patientName')?.touched && patientForm.get('patientName')?.invalid
+                "
+              >
+                Name must be at least 3 characters and contain only letters.
+              </div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Date of Birth</label>
+              <input type="date" class="form-control" formControlName="dateOfBirth" />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  patientForm.get('dateOfBirth')?.touched && patientForm.get('dateOfBirth')?.invalid
+                "
+              >
+                Please select a valid date of birth.
+              </div>
+            </div>
+
+            <!-- Gender -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Gender</label>
+              <select class="form-control" formControlName="gender">
+                <option value="">---Select Gender---</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="patientForm.get('gender')?.touched && patientForm.get('gender')?.invalid"
+              >
+                Please select gender.
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Address</label>
+              <textarea
+                rows="3"
+                class="form-control"
+                formControlName="address"
+                placeholder="Enter Address"
+              >
+              </textarea>
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="patientForm.get('address')?.touched && patientForm.get('address')?.invalid"
+              >
+                Address must be at least 10 characters long.
+              </div>
+            </div>
+
+            <!-- Contact Number -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Contact Number</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="phoneNumber"
+                placeholder="Enter Contact Number"
+              />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  patientForm.get('phoneNumber')?.touched && patientForm.get('phoneNumber')?.invalid
+                "
+              >
+                Please enter a valid 10-digit mobile number.
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Email</label>
+              <input
+                type="email"
+                class="form-control"
+                formControlName="email"
+                placeholder="Enter Email"
+              />
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="patientForm.get('email')?.touched && patientForm.get('email')?.invalid"
+              >
+                Please enter a valid email address.
+              </div>
+            </div>
+
+            <!-- Health Insurance -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Health Insurance</label>
+              <select class="form-control" formControlName="isInsured">
+                <option value="">---Select---</option>
+                <option [value]="true">Yes</option>
+                <option [value]="false">No</option>
+              </select>
+
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  patientForm.get('isInsured')?.touched && patientForm.get('isInsured')?.invalid
+                "
+              >
+                Please select insurance status.
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="row mt-4">
+              <div class="col-md-6">
+                <button type="submit" class="btn btn-success w-50" [disabled]="patientForm.invalid">
+                  Update Patient
+                </button>
+              </div>
+
+              <div class="col-md-6">
+                <button type="button" class="btn btn-outline-primary w-100" (click)="goBack()">
+                  <i class="bi bi-arrow-left-circle"></i> Back
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

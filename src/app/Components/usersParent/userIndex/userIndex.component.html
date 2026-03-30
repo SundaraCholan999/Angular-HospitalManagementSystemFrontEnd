@@ -1,0 +1,71 @@
+<div class="container mt-5 mb-5">
+  <div class="row mb-4">
+    <div class="col-md-6 text-primary fw-bold">
+      <h1>{{ title }}</h1>
+    </div>
+    <div class="col-md-6 text-center text-lg-center">
+      <a class="btn btn-primary p-2 form-control" routerLink="/users/create">
+        <i class="bi bi-plus-circle mr-2"></i> Create New User
+      </a>
+    </div>
+  </div>
+  <div class="table-responsive shadow-sm">
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <input
+          type="text"
+          class="form-control m-1"
+          placeholder="Search by username"
+          [(ngModel)]="searchText"
+        />
+      </div>
+      <div class="col-md-3">
+        <select [(ngModel)]="selectedRole" class="form-control m-1">
+          <option value="">--Select Role--</option>
+          <option *ngFor="let role of userRoles" [value]="role">{{ role }}</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button (click)="applyFilters()" type="submit" class="btn btn-primary w-100">Apply</button>
+      </div>
+      <div class="col-md-3 text-primary text-sm-end">
+        <span>Number of Users : {{ totalUsersCount }}</span>
+      </div>
+    </div>
+
+    <div
+      infiniteScroll
+      [infiniteScrollDistance]="2"
+      [infiniteScrollThrottle]="50"
+      (scrolled)="onScroll()"
+      style="max-height: 500px; overflow-y: auto"
+    >
+      <table class="table table-bordred table-striped align-middle">
+        <thead class="table-primary">
+          <tr class="text-center">
+            <th>User Name</th>
+            <th>Role</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of usersList" class="text-center">
+            <td>{{ user.username }}</td>
+            <td>{{ getRoleName(user.role) }}</td>
+            <td class="text-center">
+              <div class="btn-group p-1">
+                <a class="btn btn-outline-primary" routerLink="/users/edit/{{ user.userId }}">
+                  <i class="bi bi-pencil-square"></i> Edit
+                </a>
+                <a class="btn btn-outline-danger" (click)="deleteUser(user)">
+                  <i class="bi bi-trash3"></i> Delete
+                  <!-- this button should trigger a modal for Delete new user -->
+                </a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

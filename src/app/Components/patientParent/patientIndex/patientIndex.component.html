@@ -1,0 +1,95 @@
+<div class="container mt-5 mb-5">
+  <div class="row mb-4">
+    <div class="col-md-6 text-primary fw-bold">
+      <h1>{{ title }}</h1>
+    </div>
+    <div class="col-md-6 text-center text-lg-center" *ngIf="canCreate">
+      <a class="btn btn-primary p-2 form-control" routerLink="/patients/create">
+        <i class="bi bi-plus-circle mr-2"></i> Create New Patient
+      </a>
+    </div>
+  </div>
+  <div class="table-responsive shadow-sm">
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <input
+          type="text"
+          class="form-control m-1"
+          placeholder="Search by patient name"
+          [(ngModel)]="searchText"
+        />
+      </div>
+      <div class="col-md-3">
+        <select [(ngModel)]="selectedGender" class="form-control m-1">
+          <option value="">--Select Gender--</option>
+          <option *ngFor="let gender of ['Male', 'Female']" [value]="gender">{{ gender }}</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button (click)="applyFilters()" type="submit" class="btn btn-primary w-100">Apply</button>
+      </div>
+      <div class="col-md-3 text-primary text-sm-end">
+        <p class="mb-0">Number of Patients : {{ totalPatientsCount }}</p>
+        <p *ngIf="canCreate" class="mt-0">
+          Number of Pending Patients : {{ totalPendingPatientsCount }}
+        </p>
+      </div>
+    </div>
+
+    <div
+      infiniteScroll
+      [infiniteScrollDistance]="2"
+      [infiniteScrollThrottle]="50"
+      (scrolled)="onScroll()"
+      style="max-height: 500px; overflow-y: auto"
+    >
+      <table class="table table-bordred table-striped align-middle">
+        <thead class="table-primary">
+          <tr class="text-center">
+            <th>Patient Name</th>
+            <th>Gender</th>
+            <th>Contact</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let patient of patientsList" class="text-center">
+            <td>{{ patient.patientName }}</td>
+            <td>{{ patient.gender }}</td>
+            <td>
+              <div>
+                <div>{{ patient.phoneNumber }}</div>
+                <small class="text-muted">{{ patient.email }}</small>
+              </div>
+            </td>
+            <td class="text-center">
+              <div class="btn-group p-1">
+                <a
+                  *ngIf="canEdit"
+                  class="btn btn-outline-primary"
+                  routerLink="/patients/edit/{{ patient.patientId }}"
+                >
+                  <i class="bi bi-pencil-square"></i> Edit
+                </a>
+                <a
+                  *ngIf="canDelete"
+                  class="btn btn-outline-danger"
+                  (click)="deletePatient(patient)"
+                >
+                  <i class="bi bi-trash3"></i> Delete
+                </a>
+                <a
+                  *ngIf="canView"
+                  class="btn btn-outline-secondary"
+                  routerLink="/patients/view/{{ patient.patientId }}"
+                >
+                  <i class="bi bi-eye"></i> View
+                </a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

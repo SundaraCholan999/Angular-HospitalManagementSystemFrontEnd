@@ -1,0 +1,119 @@
+<div class="container mt-5 mb-5">
+  <!-- ERROR STATE -->
+  <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+    <strong>Error:</strong> {{ error }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+  <!-- PATIENT DETAILS -->
+  <div *ngIf="patient" class="row">
+    <!-- HEADER -->
+    <div class="col-12 mb-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <h2 class="text-primary fw-bold">Patient Details</h2>
+        <a routerLink="/patients" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+      </div>
+      <hr />
+    </div>
+
+    <!-- MAIN DETAILS CARD -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-primary text-white">
+          <h5 class="card-title mb-0"><i class="bi bi-person-vcard"></i> Patient Information</h5>
+        </div>
+        <div class="card-body">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <p class="text-muted mb-1"><strong>Patient ID:</strong></p>
+              <p class="fs-6">{{ patient.patientId }}</p>
+            </div>
+            <div class="col-md-6">
+              <p class="text-muted mb-1"><strong>Created On:</strong></p>
+              <p class="fs-6">{{ patient.createdOn | date : 'medium' }}</p>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <p class="text-muted mb-1"><strong>Name:</strong></p>
+              <p class="fs-6">{{ patient.patientName }}</p>
+            </div>
+            <div class="col-md-6">
+              <p class="text-muted mb-1"><strong>Gender:</strong></p>
+              <p class="fs-6">{{ patient.gender }}</p>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <p class="text-muted mb-1"><strong>Date of Birth:</strong></p>
+              <p class="fs-6">{{ patient.dateOfBirth | date }}</p>
+            </div>
+            <div class="col-md-6">
+              <p class="text-muted mb-1"><strong>Insured:</strong></p>
+              <p class="fs-6">
+                <span
+                  class="badge"
+                  [ngClass]="{
+                    'bg-success': patient.isInsured,
+                    'bg-secondary': !patient.isInsured
+                  }"
+                >
+                  {{ patient.isInsured ? 'Yes' : 'No' }}
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-12">
+              <p class="text-muted mb-1"><strong>Address:</strong></p>
+              <p class="fs-6">{{ patient.address }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT CARD -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-info text-white">
+          <h6 class="card-title mb-0"><i class="bi bi-telephone"></i> Contact</h6>
+        </div>
+        <div class="card-body">
+          <p class="mb-2">
+            <span class="text-muted d-block"><small>Phone</small></span>
+            <span class="fs-6">{{ patient.phoneNumber }}</span>
+          </p>
+          <p class="mb-0">
+            <span class="text-muted d-block"><small>Email</small></span>
+            <span class="fs-6">{{ patient.email }}</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="d-grid gap-2">
+        <a
+          *ngIf="canEdit"
+          [routerLink]="['/patients/edit', patient.patientId]"
+          class="btn btn-primary"
+        >
+          <i class="bi bi-pencil"></i> Edit Patient
+        </a>
+        <a routerLink="/patients" class="btn btn-outline-secondary">
+          <i class="bi bi-list"></i> View All Patients
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!patient && !error" class="alert alert-warning text-center" role="alert">
+    <strong>No patient found.</strong>
+    <a routerLink="/patients" class="alert-link"> Go back to list</a>
+  </div>
+</div>

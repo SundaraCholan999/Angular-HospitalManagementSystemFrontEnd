@@ -1,0 +1,149 @@
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm border-primary">
+        <div class="card-header bg-success text-white">
+          <h4 class="mb-0">{{ title }}</h4>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="appointmentForm" (ngSubmit)="submit()">
+            <!-- PATIENT -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Select Patient</label>
+              <select class="form-select" formControlName="patientId">
+                <option value="">--- Select Patient ---</option>
+                <option *ngFor="let p of patientOptions" [value]="p.patientId">
+                  {{ p.patientName || p.userId }}
+                </option>
+              </select>
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  appointmentForm.get('patientId')?.touched &&
+                  appointmentForm.get('patientId')?.invalid
+                "
+              >
+                Please select a patient.
+              </div>
+            </div>
+
+            <!-- DEPARTMENT -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Department</label>
+              <select class="form-select" formControlName="departmentId">
+                <option value="">--- Select Department ---</option>
+                <option *ngFor="let dept of departmentOptions" [value]="dept.value">
+                  {{ dept.label }}
+                </option>
+              </select>
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  appointmentForm.get('departmentId')?.touched &&
+                  appointmentForm.get('departmentId')?.invalid
+                "
+              >
+                Please select a department.
+              </div>
+            </div>
+
+            <!-- DOCTOR (dependent) -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Doctor</label>
+              <select class="form-select" formControlName="doctorId">
+                <option value="">--- Select Doctor ---</option>
+                <option *ngFor="let d of doctorOptions" [value]="d.doctorId">
+                  {{ d.firstName }} {{ d.lastName }}
+                </option>
+              </select>
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  appointmentForm.get('doctorId')?.touched &&
+                  appointmentForm.get('doctorId')?.invalid
+                "
+              >
+                Please select a doctor.
+              </div>
+            </div>
+
+            <!-- DATE/TIME -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Appointment Date & Time</label>
+              <input
+                type="datetime-local"
+                class="form-control"
+                formControlName="appointmentDate"
+                [min]="minDateTime"
+                [max]="maxDateTime"
+              />
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  appointmentForm.get('appointmentDate')?.touched &&
+                  appointmentForm.get('appointmentDate')?.errors as errs
+                "
+              >
+                <span *ngIf="errs['required']">Please select date and time.</span>
+                <span *ngIf="errs['minDate']">Date/time must be today or later.</span>
+                <span *ngIf="errs['maxDate']">Date/time must be within two months.</span>
+                <span *ngIf="errs['invalidDate']">Invalid date/time.</span>
+              </div>
+            </div>
+
+            <!-- REASON -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Reason</label>
+              <textarea rows="2" class="form-control" formControlName="reason"></textarea>
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  appointmentForm.get('reason')?.touched && appointmentForm.get('reason')?.invalid
+                "
+              >
+                Reason is required (max 250 characters).
+              </div>
+            </div>
+
+            <!-- STATUS -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Status</label>
+              <select class="form-select" formControlName="status">
+                <option value="">--- Select Status ---</option>
+                <option *ngFor="let s of statusOptions" [value]="s.value">
+                  {{ s.label }}
+                </option>
+              </select>
+              <div
+                class="text-danger mt-1"
+                *ngIf="
+                  appointmentForm.get('status')?.touched && appointmentForm.get('status')?.invalid
+                "
+              >
+                Please select a status.
+              </div>
+            </div>
+
+            <div class="row mt-4">
+              <div class="col-md-6">
+                <button
+                  type="submit"
+                  class="btn btn-primary w-100"
+                  [disabled]="appointmentForm.invalid"
+                >
+                  <i class="bi bi-save"></i> Update
+                </button>
+              </div>
+              <div class="col-md-6">
+                <button type="button" class="btn btn-outline-secondary w-100" (click)="goBack()">
+                  <i class="bi bi-arrow-left-circle"></i> Back
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
